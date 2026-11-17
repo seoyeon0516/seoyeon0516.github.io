@@ -1,7 +1,7 @@
 ---
 title: "프로그래머스 탐색 문제 풀이 01 — 모의고사·카펫·순위 검색·입국심사"
 date: 2026-11-03 00:00:00 +0900
-categories: [Study, Algorithm]
+categories: [Study, 코딩테스트]
 tags: [programmers, python, algorithm, brute-force, binary-search, problem-solving]
 description: 모의고사·카펫·순위 검색·입국심사를 입력과 출력, 손풀이, 단순한 방법, 코드 동작 순서로 정리
 math: true
