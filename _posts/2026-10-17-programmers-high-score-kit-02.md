@@ -1,7 +1,7 @@
 ---
 title: "프로그래머스 고득점 Kit 문제 풀이 02"
 date: 2026-10-17 00:00:00 +0900
-categories: [Study, 코딩테스트]
+categories: [Study, Coding Test]
 tags: [programmers, python, algorithm, sorting]
 description: 프로그래머스 알고리즘 고득점 Kit의 K번째수, 가장 큰 수, H-Index 문제 풀이
 math: true

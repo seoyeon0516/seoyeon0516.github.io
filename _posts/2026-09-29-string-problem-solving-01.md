@@ -1,7 +1,7 @@
 ---
 title: "문자열 문제 풀이 모음 01"
 date: 2026-09-29 00:00:00 +0900
-categories: [Study, 코딩테스트]
+categories: [Study, Coding Test]
 tags: [programmers, python, algorithm, string, sorting]
 description: 프로그래머스 문자열 정렬, 비밀지도, 접미사 배열, 문자열 묶기 문제 풀이
 math: true

@@ -1,7 +1,7 @@
 ---
 title: "프로그래머스 고득점 Kit 문제 풀이 01"
 date: 2026-10-05 00:00:00 +0900
-categories: [Study, 코딩테스트]
+categories: [Study, Coding Test]
 tags: [programmers, python, algorithm, hash, queue, heap]
 description: 프로그래머스 알고리즘 고득점 Kit의 전화번호 목록, 프로세스, 더 맵게 문제 풀이
 math: true

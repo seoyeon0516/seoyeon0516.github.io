@@ -1,7 +1,7 @@
 ---
 title: "재귀 문제 풀이 모음 01"
 date: 2026-09-29 00:10:00 +0900
-categories: [Study, 코딩테스트]
+categories: [Study, Coding Test]
 tags: [programmers, python, algorithm, recursion]
 description: 프로그래머스 하노이의 탑, 괄호 변환, 유사 칸토어 비트열 문제 풀이
 math: true

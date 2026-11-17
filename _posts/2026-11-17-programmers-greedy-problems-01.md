@@ -1,7 +1,7 @@
 ---
 title: "프로그래머스 탐욕법 문제 풀이 01"
 date: 2026-11-17 00:00:00 +0900
-categories: [Study, 코딩테스트]
+categories: [Study, Coding Test]
 tags: [programmers, python, algorithm, greedy, problem-solving, two-pointers]
 description: 체육복과 구명보트를 입력·출력, 손풀이, 단순한 방법, 탐욕적 선택, 복잡도와 코드 동작 순서로 정리
 math: true
