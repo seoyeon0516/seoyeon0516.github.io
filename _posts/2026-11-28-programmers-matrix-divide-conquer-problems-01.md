@@ -1,5 +1,5 @@
 ---
-title: "프로그래머스 2차원 배열 문제 풀이 01"
+title: "프로그래머스 2차원 배열·분할 정복 문제 풀이 01"
 date: 2026-11-28 00:00:00 +0900
 categories: [Study, Coding Test]
 tags: [programmers, python, divide-and-conquer, matrix, simulation, dynamic-programming, problem-solving]
