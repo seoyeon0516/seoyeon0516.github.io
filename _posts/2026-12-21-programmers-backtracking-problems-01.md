@@ -2,11 +2,9 @@
 title: "프로그래머스 백트래킹 문제 풀이 01"
 date: 2026-12-21 23:00:00 +0900
 categories: [Study, Coding Test]
-tags: [programmers, python, algorithm, dfs, brute-force, problem-solving]
+tags: [programmers, python, algorithm, backtracking, dfs, brute-force, problem-solving]
 description: 모음사전부터 시작해 네 문제의 풀이 과정과 코드 작성 흐름을 정리하는 기록
 ---
-
-<!-- 나머지 문제는 풀이를 마친 뒤 이 파일에 이어서 추가한다. 게시 전 제목과 설명, 게시 날짜를 최종 확인한다. -->
 
 ## 1. 모음사전
 
@@ -263,4 +261,189 @@ def solution(k, dungeons):
     return answer
 ```
 
-<!-- 다음 풀이 추가 위치: N-Queen → 양궁대회 -->
+## 3. N-Queen
+
+[프로그래머스 문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/12952?language=python3){:target="_blank" rel="noopener noreferrer"}
+
+### 문제 요약
+
+`n × n` 체스판에 퀸 `n`개를 서로 공격할 수 없도록 배치하는 방법의 수를 구한다. 퀸은 같은 행, 같은 열, 같은 대각선에 있는 다른 퀸을 공격한다.
+
+### 풀이 과정
+
+#### 1. 한 행에 하나씩 배치하기
+
+퀸을 같은 행에 두 개 놓을 수 없으므로 행마다 하나씩 배치한다. 현재 행에서 놓을 열을 선택하고, 다음 행으로 이동하는 재귀 함수를 작성한다. 이렇게 하면 같은 행에 퀸이 겹치는 경우는 따로 검사하지 않아도 된다.
+
+#### 2. 열과 대각선 사용 여부 기록하기
+
+피로도의 방문 배열처럼 이미 사용한 위치를 기록한다. 이번에는 열뿐 아니라 두 방향의 대각선도 확인해야 한다.
+
+- 같은 열에 있는 칸은 `col`이 같다.
+- 한 방향의 대각선에 있는 칸은 `row + col`이 같다.
+- 다른 방향의 대각선에 있는 칸은 `row - col`이 같다.
+
+`row - col`은 음수가 될 수 있으므로 `n - 1`을 더해 배열 인덱스로 사용한다. 열 배열의 길이는 `n`, 각 대각선 배열의 길이는 `2 * n - 1`이다.
+
+#### 3. 배치하고 탐색한 뒤 복구하기
+
+열과 두 대각선이 모두 비어 있다면 퀸을 놓을 수 있다. 세 배열에 사용 표시를 하고 다음 행을 탐색한다. 돌아오면 세 표시를 모두 해제해야 같은 행의 다른 열도 선택해 볼 수 있다.
+
+피로도에서 던전을 선택했다가 방문 표시를 되돌렸던 것과 같은 백트래킹 구조다. 이미 공격받는 칸은 다음 호출로 진행하지 않는다.
+
+#### 4. 모든 행에 배치하면 방법 수 증가시키기
+
+현재 행 번호가 `n`이면 0번부터 `n - 1`번 행까지 퀸을 하나씩 배치한 상태다. 이때 정답을 1 늘리고 돌아온다. 최댓값을 찾는 피로도와 달리, 이번에는 조건에 맞는 완성된 배치의 개수를 센다.
+
+### 풀이 코드
+
+```python
+def dfs(row, n, columns, diagonal_sum, diagonal_diff):
+    global answer
+
+    # TODO: 모든 행에 퀸을 배치했으면 방법 수 증가시키기
+    if row == n:
+        answer += 1
+        return
+
+    # TODO: 현재 행에서 퀸을 놓을 열 확인하기
+    for col in range(n):
+        sum_index = row + col
+        diff_index = row - col + n - 1
+
+        # TODO: 같은 열과 두 대각선에 퀸이 없는지 확인하기
+        if (columns[col] == 0
+                and diagonal_sum[sum_index] == 0
+                and diagonal_diff[diff_index] == 0):
+            # TODO: 퀸을 배치한 열과 대각선에 사용 표시하기
+            columns[col] = 1
+            diagonal_sum[sum_index] = 1
+            diagonal_diff[diff_index] = 1
+
+            # TODO: 다음 행에 퀸 배치하기
+            dfs(row + 1, n, columns, diagonal_sum, diagonal_diff)
+
+            # TODO: 다른 배치도 확인할 수 있도록 표시 복구하기
+            columns[col] = 0
+            diagonal_sum[sum_index] = 0
+            diagonal_diff[diff_index] = 0
+
+
+def solution(n):
+    global answer
+
+    # TODO: 호출마다 정답과 열·대각선 사용 배열 초기화하기
+    answer = 0
+    columns = [0] * n
+    diagonal_sum = [0] * (2 * n - 1)
+    diagonal_diff = [0] * (2 * n - 1)
+
+    # TODO: 첫 번째 행부터 탐색한 뒤 배치 방법 수 반환하기
+    dfs(0, n, columns, diagonal_sum, diagonal_diff)
+    return answer
+```
+
+### 확인할 점
+
+`n = 1`이면 한 가지이고, `n = 2`, `n = 3`이면 배치할 수 없다. 문제의 예시인 `n = 4`의 답은 2다. 퀸을 놓은 뒤 돌아올 때 열과 대각선 중 하나라도 복구하지 않으면 다른 배치를 잘못 제외할 수 있다.
+
+## 4. 양궁대회
+
+[프로그래머스 문제 보기](https://school.programmers.co.kr/learn/courses/30/lessons/92342?language=python3){:target="_blank" rel="noopener noreferrer"}
+
+### 문제 요약
+
+어피치의 화살 배치 `info`가 주어질 때, 라이언이 화살 `n`발을 배분해 가장 큰 점수 차로 이기는 배치를 구한다. 같은 과녁에 더 많이 맞힌 쪽이 해당 점수를 얻고, 화살 수가 같으면 어피치가 얻는다. 둘 다 맞히지 않은 점수는 누구도 얻지 않는다.
+
+점수 차가 같으면 0점부터 낮은 점수를 더 많이 맞힌 배치를 우선한다. 이길 수 없으면 `[-1]`을 반환하며, 반환하는 배치는 반드시 화살 `n`발을 모두 사용해야 한다.
+
+### 풀이 과정
+
+#### 1. 각 점수를 가져올지 포기할지 선택하기
+
+배열의 인덱스 `i`는 `10 - i`점에 해당한다. 라이언이 이 점수를 얻으려면 어피치보다 한 발 더 많은 `info[i] + 1`발이 필요하다.
+
+점수를 얻는 데 필요한 것보다 더 많이 쏴도 획득 점수는 같고, 이기지 못할 만큼만 쏘면 그 점수를 가져오지 못한다. 따라서 10점부터 1점까지는 필요한 최소 화살로 이기거나, 0발을 배정하고 포기하는 두 선택을 확인한다. 남는 화살은 마지막에 0점에 배정한다.
+
+#### 2. 현재 인덱스와 남은 화살 수 전달하기
+
+탐색 함수는 현재 과녁 인덱스, 남은 화살 수, 어피치의 배치, 라이언의 배치를 받는다. 점수 순서대로 한 번씩 처리하므로 방문 배열은 필요 없다.
+
+화살이 충분하면 현재 점수에 `info[index] + 1`발을 배정하고 다음 점수를 탐색한다. 돌아오면 해당 칸을 0으로 복구하고, 그 점수를 포기하는 경우도 탐색한다.
+
+#### 3. 남은 화살을 0점에 배정하고 점수 계산하기
+
+0점 칸에 도착하면 남은 화살을 모두 넣는다. 0점은 승패 점수에 영향을 주지 않으며, 같은 점수 차에서는 낮은 점수의 화살 수가 중요하므로 남는 화살을 이곳에 모을 수 있다.
+
+배치가 완성되면 10점부터 1점까지 비교해 라이언 점수에서 어피치 점수를 뺀 차이를 계산한다. 라이언이 더 많이 맞힌 칸은 점수를 더하고, 그렇지 않으면서 어피치가 한 발 이상 맞힌 칸은 점수를 뺀다.
+
+#### 4. 최대 점수 차와 동점 조건 비교하기
+
+점수 차가 양수일 때만 우승할 수 있다. 기존 최대 차이보다 크면 정답을 갱신한다.
+
+점수 차가 같으면 배치를 뒤집어 비교한다. 원래 배열은 10점부터 0점 순서이므로, 뒤집으면 0점부터 비교할 수 있다. 파이썬 리스트 비교는 앞에서부터 처음 다른 원소를 비교하므로 동점 우선순위를 적용할 수 있다.
+
+정답을 저장할 때는 `ryan[:]`으로 복사한다. 현재 배치 리스트를 그대로 저장하면 이후 백트래킹으로 값을 복구할 때 저장한 정답까지 바뀔 수 있다.
+
+### 풀이 코드
+
+```python
+def dfs(index, remaining, info, ryan):
+    global answer, best_diff
+
+    # TODO: 마지막 0점 칸에 남은 화살을 모두 배정하기
+    if index == 10:
+        ryan[10] = remaining
+        diff = 0
+
+        # TODO: 각 점수의 주인을 확인해 라이언과 어피치의 점수 차 계산하기
+        for i in range(10):
+            score = 10 - i
+            if ryan[i] > info[i]:
+                diff += score
+            elif info[i] > 0:
+                diff -= score
+
+        # TODO: 우승 가능한 배치 중 최대 점수 차와 동점 우선순위 비교하기
+        if diff > 0:
+            if diff > best_diff:
+                best_diff = diff
+                answer = ryan[:]
+            elif diff == best_diff and ryan[::-1] > answer[::-1]:
+                answer = ryan[:]
+
+        # TODO: 다른 배치 탐색을 위해 0점 칸 복구하기
+        ryan[10] = 0
+        return
+
+    # TODO: 현재 점수를 가져오는 데 필요한 최소 화살 수 구하기
+    needed = info[index] + 1
+
+    if remaining >= needed:
+        # TODO: 현재 점수를 가져오는 선택 후 다음 과녁 탐색하기
+        ryan[index] = needed
+        dfs(index + 1, remaining - needed, info, ryan)
+
+        # TODO: 배정한 화살 수 복구하기
+        ryan[index] = 0
+
+    # TODO: 현재 점수를 포기하는 경우도 탐색하기
+    dfs(index + 1, remaining, info, ryan)
+
+
+def solution(n, info):
+    global answer, best_diff
+
+    # TODO: 우승 배치가 없을 때의 반환값과 최대 점수 차 초기화하기
+    answer = [-1]
+    best_diff = 0
+    ryan = [0] * 11
+
+    # TODO: 10점 과녁부터 탐색하고 최적 배치 반환하기
+    dfs(0, n, info, ryan)
+    return answer
+```
+
+### 확인할 점
+
+최종 점수가 같으면 라이언은 우승할 수 없으므로 점수 차가 0인 배치는 정답으로 저장하지 않는다. 점수 차가 같은 배치는 낮은 점수부터 비교해야 하며, 반환 배열의 합이 반드시 `n`인지도 확인한다.
